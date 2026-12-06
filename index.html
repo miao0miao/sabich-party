@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מסיבת סביח - 15 איש</title>
+<style>
+:root{--p:#d97706;--pd:#b45309;--bg:#fefce8;--c:#fff;--t:#1f2937;--m:#6b7280;--b:#fde68a;--a:#15803d}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--t);margin:0;line-height:1.6}
+header{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;text-align:center;padding:1.5rem 1rem}
+header h1{margin:0;font-size:1.8rem}header p{margin:.3rem 0 0;opacity:.9}
+.tabs{display:flex;justify-content:center;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px rgba(0,0,0,.05)}
+.tab-btn{flex:1;max-width:180px;padding:1rem .5rem;border:none;background:none;font-size:1rem;font-weight:700;color:var(--m);cursor:pointer;border-bottom:3px solid transparent}
+.tab-btn.active{color:var(--pd);border-bottom-color:var(--p);background:#fffbeb}
+.container{max-width:700px;margin:1.5rem auto;padding:0 1rem 3rem}
+.tab-content{display:none}.tab-content.active{display:block}
+.card{background:var(--c);border-radius:12px;padding:1.2rem;margin-bottom:1.2rem;border:1px solid var(--b)}
+.card h2{margin-top:0;font-size:1.25rem;color:var(--pd);border-bottom:2px solid var(--bg);padding-bottom:.5rem}
+ul{padding-right:1.2rem;margin:.5rem 0}li{margin-bottom:.6rem}
+.shop-item{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid #f3f4f6;cursor:pointer}
+.shop-item:last-child{border-bottom:none}
+.shop-item input{width:20px;height:20px;accent-color:var(--a)}
+.shop-item.checked span{text-decoration:line-through;color:var(--m)}
+.reset-btn{background:#fee2e2;color:#b91c1c;border:none;padding:.5rem 1rem;border-radius:8px;font-weight:700;cursor:pointer;margin-bottom:1rem}
+.time-badge{display:inline-block;background:var(--p);color:#fff;font-size:.85rem;font-weight:700;padding:.2rem .6rem;border-radius:6px;margin-bottom:.5rem}
+</style>
+</head>
+<body>
+<header><h1>🍆 מסיבת סביח ל-15 איש</h1><p>תפריט, רשימת קניות ולוח זמנים להכנות</p></header>
+<nav class="tabs">
+<button class="tab-btn active" onclick="openTab('menu',this)">🥙 תפריט</button>
+<button class="tab-btn" onclick="openTab('shopping',this)">🛒 קניות</button>
+<button class="tab-btn" onclick="openTab('schedule',this)">⏰ לו"ז</button>
+</nav>
+<div class="container">
+<div id="menu" class="tab-content active">
+<div class="card"><h2>המרכיבים העיקריים</h2><ul>
+<li><strong>חצילים (5–6 גדולים בלאדי):</strong> פרוסים בעובי 1 ס"מ, מוברשים בשמן זית וקלויים ב-220 מעלות כ-25 דקות.</li>
+<li><strong>ביצים קשות (20 יחידות):</strong> מבושלות 9 דקות, מקולפות ופרוסות.</li>
+<li><strong>תפוחי אדמה (6–7 בינוניים):</strong> מבושלים במים, מקולפים ופרוסים עם מעט כמון ומלח.</li>
+<li><strong>פיתות טריות:</strong> 15 פיתות רגילות + 10–15 מיני פיתות (חתוכות לכיסים/חצאים).</li>
+</ul></div>
+<div class="card"><h2>סלטים, חמוצים ועשבי תיבול</h2><ul>
+<li><strong>סלט ירקות קצוץ דק:</strong> עגבניות, מלפפונים ובצל סגול (לתבל רק בהגשה).</li>
+<li><strong>בצל בסומאק:</strong> 2 בצלים סגולים פרוסים דק מעוסים בסומאק ומלח.</li>
+<li><strong>ירק טרי:</strong> פטרוזיליה וכוסברה קצוצות.</li>
+<li><strong>חמוצים וזיתים:</strong> מלפפונים חמוצים במלח, לפת כבושה ורודה וזיתים סוריים.</li>
+</ul></div>
+<div class="card"><h2>רטבים וממרחים</h2><ul>
+<li><strong>חומוס איכותי (1 ק"ג):</strong> עם שמן זית וגרגירים מעל.</li>
+<li><strong>טחינה ביתית (כ-700 מ"ל):</strong> טחינה גולמית, מים קרים, לימון, שום ומלח.</li>
+<li><strong>עמבה וסחוג:</strong> ירוק או אדום לחובבי החריף.</li>
+</ul></div>
+<div class="card"><h2>💡 טיפ לסידור השולחן</h2><p style="margin:0">סדרו לפי סדר ההרכבה: <strong>פיתות ← חומוס ← חצילים, תפו"א וביצים ← סלט, בצל וחמוצים ← טחינה, עמבה וסחוג</strong>.</p></div>
+</div>
+<div id="shopping" class="tab-content">
+<button class="reset-btn" onclick="resetShopping()">🗑️ איפוס כל הסימונים</button>
+<div id="shopping-list-container"></div>
+</div>
+<div id="schedule" class="tab-content">
+<div class="card"><span class="time-badge">יום לפני האירוח</span><h2>הכנות הבסיס</h2><ul>
+<li><strong>ביצים קשות:</strong> לבשל 20–24 ביצים (9 דק'), לקרר, לקלף ולשמור בקופסה אטומה.</li>
+<li><strong>תפוחי אדמה:</strong> לבשל עד ריכוך, לקרר ולשמור במקרר בקופסה סגורה.</li>
+<li><strong>הכנת הטחינה:</strong> לערבב ולשמור במקרר (להוסיף טיפת מים מחר אם הסמיכה).</li>
+<li><strong>בצל בסומאק:</strong> לפרוס, לתבל ולשמור בצנצנת במקרר.</li>
+<li><strong>חמוצים ורטבים:</strong> להעביר לקעריות מוכנות ולפרוס מלפפונים חמוצים.</li>
+<li><strong>ארגון השולחן:</strong> לסדר צלחות, כוסות, מפיות וכלי הגשה מראש.</li>
+</ul></div>
+<div class="card"><span class="time-badge">בוקר האירוח (3–4 שעות לפני)</span><h2>החצילים והחיתוכים</h2><ul>
+<li><strong>צליית החצילים:</strong> לאפות ב-220 מעלות ב-2 נגלות (כ-25 דק' לנגלה) ולכסות בנייר כסף.</li>
+<li><strong>קניית טריים:</strong> להביא פיתות טריות וחומוס חם מהחומוסייה.</li>
+<li><strong>פריסה:</strong> לפרוס ביצים ותפוחי אדמה לעיגולים ולסדר במגשים.</li>
+<li><strong>קיצוץ סלט:</strong> לקצוץ ירקות ולשמור במקרר <strong>ללא תיבול</strong>.</li>
+</ul></div>
+<div class="card"><span class="time-badge">30 דקות לפני ההגעה</span><h2>פינישים אחרונים</h2><ul>
+<li><strong>פיתות:</strong> לחתוך לחצאים/כיסים ולעטוף במגבת נקייה או שקית אטומה.</li>
+<li><strong>חומוס:</strong> להעביר לקערה רחבה ולקשט בשמן זית, גרגירים ותבלינים.</li>
+<li><strong>הוצאה מהמקרר:</strong> להוציא את הקערות לשולחן לטמפרטורת החדר.</li>
+</ul></div>
+<div class="card"><span class="time-badge">ברגע שהאורחים מגיעים</span><h2>הגשה!</h2><ul>
+<li><strong>תיבול הסלט:</strong> להוסיף שמן זית, לימון ומלח ולערבב.</li>
+<li><strong>שתייה:</strong> להוציא שתייה קרה ומים/לימונדה מהמקרר.</li>
+</ul></div>
+</div>
+</div>
+<script>
+const data=[
+{c:"🥬 ירקות ועשבי תיבול",i:["6 חצילים גדולים (בלאדי)","7 תפוחי אדמה בינוניים (1.2 ק\"ג)","10 עגבניות בינוניות (1.5 ק\"ג)","10 מלפפונים (1.2 ק\"ג)","4 בצלים סגולים","5–6 לימונים טריים","ראש שום אחד","1–2 צרורות פטרוזיליה","1–2 צרורות כוסברה","4–5 פלפלים ירוקים חריפים"]},
+{c:"🥚 ביצים ומקרר",i:["2 תבניות של 12 ביצים (24 סה\"כ)","1 ק\"ג חומוס טרי איכותי"]},
+{c:"🥖 מאפייה",i:["15 פיתות רגילות טריות","10–15 מיני פיתות"]},
+{c:"🥫 שימורים ומזווה",i:["טחינה גולמית (500 גרם)","עמבה (300–400 גרם)","סחוג ירוק או אדום","לפת כבושה ורודה (400 גרם)","מלפפונים חמוצים במלח","זיתים סוריים דפוקים","גרגירי חומוס מבושלים"]},
+{c:"🧂 תבלינים ולוגיסטיקה",i:["שמן זית איכותי","סומאק, כמון ומלח","מפיות נייר (חבילה גדולה)","מגבונים לחים לשולחן","בקבוק לחיץ לטחינה/עמבה","נייר אפייה"]}
+];
+function openTab(id,btn){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(e=>e.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active')}
+function render(){const box=document.getElementById('shopping-list-container'),st=JSON.parse(localStorage.getItem('sabich')||'{}');box.innerHTML='';data.forEach((g,gi)=>{const card=document.createElement('div');card.className='card';card.innerHTML=`<h2>${g.c}</h2>`;g.i.forEach((txt,ii)=>{const id=`i_${gi}_${ii}`,chk=!!st[id],lbl=document.createElement('label');lbl.className=`shop-item ${chk?'checked':''}`;lbl.innerHTML=`<input type="checkbox" ${chk?'checked':''} onchange="tog('${id}',this)"> <span>${txt}</span>`;card.appendChild(lbl)});box.appendChild(card)})}
+function tog(id,el){const st=JSON.parse(localStorage.getItem('sabich')||'{}');st[id]=el.checked;localStorage.setItem('sabich',JSON.stringify(st));el.parentElement.classList.toggle('checked',el.checked)}
+function resetShopping(){if(confirm('לאפס את הסימונים?')){localStorage.removeItem('sabich');render()}}
+render();
+</script>
+</body>
+</html>
